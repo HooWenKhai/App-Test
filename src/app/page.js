@@ -1,66 +1,39 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { products } from "../data/products";
+import { useState } from "react";
 
 export default function Home() {
+  const [search, setSearch] = useState("");
+
+const filtered = products.filter((item) =>
+  item.name.toLowerCase().includes(search.toLowerCase())
+);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main className="p-8">
+      <h1 className="text-2xl font-bold mb-6">My Product Demo</h1>
+      <input
+        type="text"
+        placeholder="Search..."
+        className="border p-2 mb-6 w-full"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {filtered.map((item) => (
+          <div key={item.id} className="border rounded-lg p-4">
+            <img
+              src={item.image}
+              alt={item.name}
+              className="w-full h-40 object-cover mb-3"
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <h2 className="font-semibold">{item.name}</h2>
+            <p className="text-sm text-gray-500">{item.description}</p>
+            <p className="mt-2 font-bold">RM {item.price}</p>
+          </div>
+        ))}
+      </div>
+    </main>
   );
 }
